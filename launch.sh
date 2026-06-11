@@ -422,7 +422,7 @@ main() {
 		export PLATFORM="tg5040"
 	fi
 
-	if [ "$PLATFORM" != "tg5040" ]; then
+	if [ "$PLATFORM" != "tg5040" ] && [ "$PLATFORM" != "zero28" ]; then
 		show_message "$PLATFORM is not a supported platform" 2
 		exit 1
 	fi
