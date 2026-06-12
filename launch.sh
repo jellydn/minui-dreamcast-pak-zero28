@@ -4,6 +4,14 @@ PAK_NAME="$(basename "$PAK_DIR")"
 PAK_NAME="${PAK_NAME%.*}"
 set -x
 
+# Safe defaults for unset MinUI vars
+: "${LOGS_PATH:=/tmp}"
+: "${SDCARD_PATH:=/mnt/SDCARD}"
+: "${USERDATA_PATH:=$SDCARD_PATH/.userdata/${PLATFORM:-default}}"
+: "${SHARED_USERDATA_PATH:=$SDCARD_PATH/.userdata/shared}"
+: "${BIOS_PATH:=$SDCARD_PATH/BIOS}"
+: "${PLATFORM:=tg5040}"
+
 rm -f "$LOGS_PATH/$PAK_NAME.txt"
 exec >>"$LOGS_PATH/$PAK_NAME.txt"
 exec 2>&1
